@@ -1,0 +1,215 @@
+
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: var(--font-sans); color: var(--color-text-primary); }
+  .tabs { display: flex; gap: 6px; margin-bottom: 20px; }
+  .tab { padding: 8px 16px; font-size: 13px; font-weight: 500; border-radius: var(--border-radius-md); cursor: pointer; border: 0.5px solid var(--color-border-tertiary); background: var(--color-background-primary); color: var(--color-text-secondary); transition: all .2s; }
+  .tab.active { background: var(--color-background-info); color: var(--color-text-info); border-color: var(--color-border-info); }
+  .tab:hover:not(.active) { background: var(--color-background-secondary); }
+  .section { display: none; }
+  .section.active { display: block; }
+  .card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 16px 20px; margin-bottom: 12px; cursor: pointer; transition: all .2s; }
+  .card:hover { border-color: var(--color-border-secondary); }
+  .card.open { border-color: var(--color-border-info); }
+  .card-header { display: flex; align-items: center; gap: 12px; }
+  .card-num { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 500; flex-shrink: 0; }
+  .card-title { font-size: 15px; font-weight: 500; flex: 1; }
+  .card-arrow { font-size: 12px; color: var(--color-text-tertiary); transition: transform .2s; }
+  .card.open .card-arrow { transform: rotate(180deg); }
+  .card-body { display: none; margin-top: 14px; padding-top: 14px; border-top: 0.5px solid var(--color-border-tertiary); font-size: 14px; line-height: 1.7; color: var(--color-text-secondary); }
+  .card.open .card-body { display: block; }
+  .tag { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: var(--border-radius-md); font-weight: 500; margin-right: 4px; margin-bottom: 4px; }
+  .do-tag { background: var(--color-background-success); color: var(--color-text-success); }
+  .dont-tag { background: var(--color-background-danger); color: var(--color-text-danger); }
+  .warn-tag { background: var(--color-background-warning); color: var(--color-text-warning); }
+  .key-point { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 10px 14px; margin-top: 10px; font-size: 13px; line-height: 1.6; }
+  .divider { width: 100%; height: 0.5px; background: var(--color-border-tertiary); margin: 8px 0; }
+  .source { font-size: 12px; color: var(--color-text-tertiary); margin-top: 16px; padding-top: 12px; border-top: 0.5px solid var(--color-border-tertiary); }
+</style>
+
+<div style="padding: 1rem 0;">
+  <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px;">
+    <span style="font-size: 22px; font-weight: 500; color: var(--color-text-primary);">여드름 셀프케어 가이드</span>
+  </div>
+  <p style="font-size: 13px; color: var(--color-text-tertiary); margin-bottom: 20px;">addmiskin.com · 피부과 전문의 권장 홈케어 방법</p>
+
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('quick')">즉각 대응 4가지</div>
+    <div class="tab" onclick="switchTab('long')">장기 관리 5가지</div>
+  </div>
+
+  <div id="quick" class="section active">
+    <div class="card" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-num" style="background: #E6F1FB; color: #0C447C;">1</div>
+        <div class="card-title">AHA / BHA 함유 화장품 사용</div>
+        <div class="card-arrow">▼</div>
+      </div>
+      <div class="card-body">
+        <div style="margin-bottom: 8px;">
+          <span class="do-tag">권장</span> 여드름 부위에만 찍어서 도포
+        </div>
+        <p>AHA 10% 이하, BHA 5% 이하 함유 제품을 여드름 난 부위에만 국소적으로 사용합니다. 전체 얼굴에 넓게 바르는 것이 아니라, 해당 부위만 조심히 사용하는 것이 핵심입니다.</p>
+        <div class="key-point">
+          약국이나 인터넷에서 구입 가능한 AHA+BHA 복합제품이 다양하게 있으므로 기호에 맞게 선택하세요.
+        </div>
+      </div>
+    </div>
+
+    <div class="card" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-num" style="background: #E1F5EE; color: #085041;">2</div>
+        <div class="card-title">화장품 쉬기</div>
+        <div class="card-arrow">▼</div>
+      </div>
+      <div class="card-body">
+        <div style="margin-bottom: 8px;">
+          <span class="dont-tag">피하기</span> 스킨·로션·에센스·파운데이션 (점도가 낮은 액상류)
+        </div>
+        <div style="margin-bottom: 8px;">
+          <span class="do-tag">권장</span> 수분크림, 진정크림 위주
+        </div>
+        <p>화장품의 기름·영양 성분이 여드름균 증식을 촉진하고, 유화제가 모공을 막습니다. 세안은 폼클렌저나 항균 비누로 가볍게, 바르는 것은 최소화하세요.</p>
+        <div class="key-point">
+          가리고 싶다면? 파운데이션·컨실러 대신 <strong>가루 성분 위주</strong>인 BB크림, 파우더, 컴팩트를 사용하세요. 액상 화장품이 모공 안 각질세포를 자극해 모공을 막습니다.
+        </div>
+      </div>
+    </div>
+
+    <div class="card" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-num" style="background: #FAEEDA; color: #633806;">3</div>
+        <div class="card-title">일찍 자고 일찍 일어나기</div>
+        <div class="card-arrow">▼</div>
+      </div>
+      <div class="card-body">
+        <div style="margin-bottom: 8px;">
+          <span class="warn-tag">핵심</span> 밤 10시 ~ 새벽 2시 = 피부 회복 시간
+        </div>
+        <p>수면 부족 → 코티솔(스트레스 호르몬) 분비 증가 → 피지 분비 증가 → 여드름 악화. 사춘기 성호르몬과 겹치면 효과가 배가됩니다.</p>
+        <div class="key-point">
+          밤 11시 이전에 수면을 취하세요. 수면 시간의 양보다 <strong>시간대</strong>가 중요합니다. 실제로 방학 때 지방에 가서 일찍 자는 것만으로도 여드름이 호전되는 사례가 많습니다.
+        </div>
+      </div>
+    </div>
+
+    <div class="card" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-num" style="background: #FAECE7; color: #712B13;">4</div>
+        <div class="card-title">피부를 괴롭히지 말기</div>
+        <div class="card-arrow">▼</div>
+      </div>
+      <div class="card-body">
+        <div style="margin-bottom: 8px;">
+          <span class="dont-tag">금지</span> 과도한 세안, 각질제거제, 세안타올, 안면마사지
+        </div>
+        <p>여드름을 악화시키는 주범은 <strong>여드름 균</strong>입니다. 강한 세안은 피부에 미세 상처를 만들고, 이것이 세균 증식의 지름길이 됩니다. 실제로 각질제거 후 여드름이 폭증하는 사례가 매우 흔합니다.</p>
+        <div class="key-point">
+          비누로 약하게 + 폼클렌저로 가볍게 마무리. 하루 2~3회, 피지가 많으면 한 번 더. <strong>모피 코트 다루듯</strong> 부드럽게 세안하세요. 항균 효과가 가장 좋은 것은 비누입니다.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="long" class="section">
+    <div class="card" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-num" style="background: #EEEDFE; color: #3C3489;">1</div>
+        <div class="card-title">약물치료 유지</div>
+        <div class="card-arrow">▼</div>
+      </div>
+      <div class="card-body">
+        <p>여드름 유지요법 약물을 적은 양이라도 꾸준히 복용/도포하세요. 피지 조절 및 모공 막힘을 예방합니다.</p>
+        <div class="key-point">
+          특히 <strong>레티노이드 계열</strong> 약물은 여드름 호전 + 자국 개선에 동시 효과. 1~3개월마다 의사와 양을 조절하세요. 부분적으로 붉어지면 소염 약물을 짧은 기간 복용하는 것도 도움됩니다.
+        </div>
+      </div>
+    </div>
+
+    <div class="card" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-num" style="background: #E6F1FB; color: #0C447C;">2</div>
+        <div class="card-title">올바른 화장품 사용법</div>
+        <div class="card-arrow">▼</div>
+      </div>
+      <div class="card-body">
+        <p style="font-weight: 500; margin-bottom: 6px;">세안 원칙</p>
+        <div style="margin-bottom: 4px;"><span class="do-tag">권장</span> 비누 약하게 → 저자극 폼클렌저 마무리</div>
+        <div style="margin-bottom: 10px;"><span class="dont-tag">피하기</span> 클렌징 오일·젤·워터·크림·티슈 과다 사용</div>
+        <div class="divider"></div>
+        <p style="font-weight: 500; margin-bottom: 6px; margin-top: 10px;">바르는 화장품 원칙</p>
+        <div style="margin-bottom: 4px;"><span class="do-tag">권장</span> 크림타입, 파우더 성분 화장품</div>
+        <div style="margin-bottom: 10px;"><span class="dont-tag">피하기</span> 액상 화장품 (스킨·로션·에센스·파운데이션), 한방화장품</div>
+        <div class="key-point">
+          액상 화장품이 모공에 스며들어 각질세포를 과도 자극 → 각질이 달라붙으며 모공 막힘. 영양 성분은 피부 안으로 흡수되지 않고 균만 증식시킵니다.
+        </div>
+      </div>
+    </div>
+
+    <div class="card" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-num" style="background: #FAEEDA; color: #633806;">3</div>
+        <div class="card-title">수면 시간대 지키기</div>
+        <div class="card-arrow">▼</div>
+      </div>
+      <div class="card-body">
+        <div style="margin-bottom: 8px;">
+          <span class="warn-tag">핵심</span> 밤 10시 ~ 새벽 3시 수면 필수
+        </div>
+        <p>수면 시간이 많다고 좋아지는 게 아니라 <strong>시간대</strong>가 중요합니다. 안드로겐 호르몬과 코티솔이 밤에 증가하는데, 이때 스트레스를 받으면 분비가 더 증가합니다.</p>
+        <div class="key-point">
+          최악의 상황: 술자리 후 세안 없이 늦게 잠드는 것. 개인 일이 있다면 일찍 자고 새벽에 일어나서 처리하세요.
+        </div>
+      </div>
+    </div>
+
+    <div class="card" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-num" style="background: #E1F5EE; color: #085041;">4</div>
+        <div class="card-title">식이 관리</div>
+        <div class="card-arrow">▼</div>
+      </div>
+      <div class="card-body">
+        <div style="margin-bottom: 4px;"><span class="dont-tag">나쁨</span> 혈당 급상승 음식 · 공장 제조 음식</div>
+        <div style="margin-bottom: 10px;"><span class="do-tag">좋음</span> 원형 그대로 굽거나 삶거나 찐 음식</div>
+        <p>짧은 시간 내 위장에서 흡수되도록 만들어진 음식이 여드름을 유발합니다.</p>
+        <div class="key-point">
+          <p style="margin-bottom: 6px;"><strong>같은 재료, 다른 결과:</strong></p>
+          <span class="do-tag">좋음</span> 오렌지 → <span class="dont-tag">나쁨</span> 오렌지 주스<br>
+          <span class="do-tag">좋음</span> 삼겹살 → <span class="dont-tag">나쁨</span> 스팸(통조림)<br>
+          <span class="dont-tag">나쁨</span> 콜라, 이온음료, 초콜릿, 과자, 빵, 케이크, 인스턴트
+        </div>
+      </div>
+    </div>
+
+    <div class="card" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-num" style="background: #FCEBEB; color: #791F1F;">5</div>
+        <div class="card-title">기타 피해야 할 것</div>
+        <div class="card-arrow">▼</div>
+      </div>
+      <div class="card-body">
+        <div style="margin-bottom: 4px;"><span class="dont-tag">피하기</span> 과도한 발한 유발: 사우나, 찜질방</div>
+        <div style="margin-bottom: 4px;"><span class="dont-tag">피하기</span> 음주 (면역성 저하 → 염증 악화)</div>
+        <div style="margin-bottom: 4px;"><span class="dont-tag">피하기</span> 경락마사지 (모공 좁히고 면포 파괴 → 흉터 유발)</div>
+        <div class="key-point">
+          경락마사지는 압력으로 인해 여드름 면포가 피부 안으로 터지면서 흉터를 남길 수 있으므로 하지 않는 것이 좋습니다.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="source">출처: addmiskin.com/acne_self_care · 가장 빠른 방법은 피부과 방문(소염주사 → 2~3일 호전)입니다.</div>
+</div>
+
+<script>
+function switchTab(id) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+function toggle(card) {
+  card.classList.toggle('open');
+}
+</script>
